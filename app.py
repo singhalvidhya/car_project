@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import pickle
+import numpy as np
 
 # 1. अपने सेव किए हुए ML मॉडल को लोड करना
 model = pickle.load(open('car_model.pkl', 'rb'))
@@ -58,7 +59,7 @@ if st.button("Predict Resale Value 💰"):
         
         # प्रेडिक्शन करना
         prediction = model.predict(input_df)
-        prediction_value = prediction[0]
+        prediction_value = np.expm1(prediction[0])
         
         # रिजल्ट स्क्रीन पर दिखाना
         st.success(f"The estimated resale price for this car is: ₹ {round(prediction_value, 2)}")
