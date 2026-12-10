@@ -1,5 +1,5 @@
 streamlit
 pandas
-scikit-learn
-altair
-pyarrow
+numpy
+matplotlib
+scikit-learn ==1.7.2
